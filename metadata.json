@@ -1,0 +1,6 @@
+{
+  "name": "GiftAngle",
+  "description": "Holiday Gift Decision Support System powered by an interactive in-browser Multinomial Naive Bayes machine learning pipeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

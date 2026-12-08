@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-pine-950: #0C231B;
+  --color-pine-900: #123528;
+  --color-pine-800: #184E3B;
+  --color-pine-700: #1F634B;
+  --color-pine-100: #E7F0EC;
+  --color-pine-50: #F3F8F5;
+
+  --color-cranberry-700: #8B1522;
+  --color-cranberry-600: #A41C2B;
+  --color-cranberry-100: #FCEBEC;
+  --color-cranberry-50: #FDF5F5;
+
+  --color-gold-700: #8F6211;
+  --color-gold-600: #B9831D;
+  --color-gold-400: #E3B34C;
+  --color-gold-100: #FBF3DF;
+
+  --color-snow-canvas: #F7F5F0;
+  --color-snow-card: #FFFDF9;
+  --color-snow-muted: #F1EDE4;
+  --color-snow-border: #E2DDD2;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-snow-canvas);
+    color: #1c2320;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(14px, 240px, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-particle {
+    animation: none !important;
+    opacity: 0.2 !important;
+  }
+}
